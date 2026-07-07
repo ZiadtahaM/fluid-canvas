@@ -1,0 +1,59 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-background text-on-background font-body overflow-hidden;
+  }
+}
+
+@layer utilities {
+  .dot-grid {
+    background-image: radial-gradient(circle, #48474a 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+  
+  .bezier-curve {
+    stroke: #81ecff;
+    stroke-width: 1.5;
+    fill: none;
+    filter: drop-shadow(0 0 4px #00e3fd);
+    opacity: 0.4;
+  }
+  
+  .extraction-ring {
+    border: 2px solid #cc7aff;
+    box-shadow: 0 0 15px #aa19f9;
+  }
+}
+
+/* React Flow Custom Overrides */
+.react-flow__node {
+  border: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+}
+
+.react-flow__handle {
+  width: 8px;
+  height: 8px;
+  background-color: #81ecff;
+  border: none;
+  box-shadow: 0 0 8px #81ecff;
+  transition: all 0.2s ease;
+}
+
+.react-flow__handle:hover {
+  transform: scale(1.5);
+  box-shadow: 0 0 12px #81ecff;
+}
+
+.react-flow__edge-path {
+  stroke: #81ecff;
+  stroke-width: 2;
+  filter: drop-shadow(0 0 4px #00e3fd);
+  opacity: 0.6;
+}
