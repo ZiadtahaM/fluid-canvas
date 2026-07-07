@@ -1,0 +1,6 @@
+{
+  "project": "Fluid Canvas",
+  "version": "2.0.0",
+  "autoSaveIntervalMs": 30000,
+  "checkpointDirectory": ".gemini/checkpoints"
+}

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=320">
+  <title>Fluid Canvas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Outfit:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Header -->
+    <header id="header">
+      <div class="logo">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+          <circle cx="12" cy="12" r="3" fill="#00E5FF"/>
+          <circle cx="5" cy="7" r="2" fill="#B026FF" opacity="0.7"/>
+          <circle cx="19" cy="7" r="2" fill="#B026FF" opacity="0.7"/>
+          <circle cx="5" cy="17" r="2" fill="#B026FF" opacity="0.7"/>
+          <circle cx="19" cy="17" r="2" fill="#B026FF" opacity="0.7"/>
+          <line x1="12" y1="12" x2="5" y2="7" stroke="#00E5FF" stroke-width="1" opacity="0.4"/>
+          <line x1="12" y1="12" x2="19" y2="7" stroke="#00E5FF" stroke-width="1" opacity="0.4"/>
+          <line x1="12" y1="12" x2="5" y2="17" stroke="#B026FF" stroke-width="1" opacity="0.3"/>
+          <line x1="12" y1="12" x2="19" y2="17" stroke="#B026FF" stroke-width="1" opacity="0.3"/>
+        </svg>
+        <span class="logo-text">Fluid Canvas</span>
+      </div>
+      <div id="connection-status" class="status-dot disconnected" title="Checking..."></div>
+    </header>
+
+    <!-- Connection error state -->
+    <div id="disconnected-state" class="state-panel" style="display: none;">
+      <div class="state-icon error-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#EF4444" stroke-width="1.5">
+          <circle cx="12" cy="12" r="10"/>
+          <line x1="15" y1="9" x2="9" y2="15"/>
+          <line x1="9" y1="9" x2="15" y2="15"/>
+        </svg>
+      </div>
+      <p class="state-title">Not Connected</p>
+      <p class="state-desc">Start the Fluid Canvas desktop app first.</p>
+      <code class="state-code">npm start</code>
+      <button id="retry-btn" class="btn btn-secondary">Retry Connection</button>
+    </div>
+
+    <!-- Connected state - capture panel -->
+    <div id="capture-panel" style="display: none;">
+      <!-- Page preview -->
+      <div id="page-preview" class="preview-card">
+        <div class="preview-icon" id="preview-type-icon">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/>
+            <path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/>
+          </svg>
+        </div>
+        <div class="preview-info">
+          <p id="page-title" class="preview-title">Loading...</p>
+          <p id="page-url" class="preview-url">—</p>
+        </div>
+      </div>
+
+      <!-- Capture mode toggle -->
+      <div class="mode-toggle">
+        <button id="mode-bookmark" class="mode-btn active" data-mode="bookmark">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z"/>
+          </svg>
+          Bookmark
+        </button>
+        <button id="mode-fulltext" class="mode-btn" data-mode="fulltext">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+            <line x1="16" y1="13" x2="8" y2="13"/>
+            <line x1="16" y1="17" x2="8" y2="17"/>
+          </svg>
+          Full Text
+        </button>
+      </div>
+
+      <!-- Capture button -->
+      <button id="capture-btn" class="primary-btn">
+        <span id="capture-label">Capture to Canvas</span>
+        <div id="capture-spinner" class="spinner" style="display: none;"></div>
+      </button>
+      <button id="highlight-btn" class="secondary-btn" style="margin-top: 8px;">
+        <span>Highlight Mode</span>
+      </button>
+
+      <!-- Node count -->
+      <div id="node-count" class="node-count">
+        <span class="count-dot"></span>
+        <span id="count-text">— nodes</span>
+      </div>
+    </div>
+
+    <!-- Success state -->
+    <div id="success-state" class="state-panel" style="display: none;">
+      <div class="state-icon success-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#00E5FF" stroke-width="2">
+          <polyline points="20 6 9 17 4 12"/>
+        </svg>
+      </div>
+      <p class="state-title cyan">Mapped to Canvas</p>
+      <p class="state-desc" id="success-title">—</p>
+      <button id="open-canvas-btn" class="btn btn-primary">Open Canvas</button>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
